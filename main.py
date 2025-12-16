@@ -12,12 +12,18 @@ from src.preprocessing.filters import median_filter
 from src.preprocessing.thresholding import otsu_threshold
 from src.preprocessing.morphology import morphological_erode, morphological_dilate
 
+from skimage.morphology import skeletonize
+
 
 def preprocess_pipeline(path):
     validate_image(path)
 
+    # ===== Image Acquisition ===== #
+
     print("Reading image...")
     img = io.imread(path)
+
+    # ===== Preprocessing ===== #
 
     print("Converting to grayscale...")
     gray = rgb2gray(img)
@@ -33,17 +39,24 @@ def preprocess_pipeline(path):
     binary = (denoised > threshold).astype(np.uint8)
 
     print("Applying morphology operations...")
-    eroded = morphological_erode(binary)
-    final = morphological_dilate(eroded)
+    dilated = morphological_dilate(binary, 7)
+    final_binary = morphological_erode(dilated, 7)
 
-    return gray, equalized, denoised, binary, final
+    # ===== MAZE STRUCTURE EXTRACTION ===== #
+    print("Skeletonizing maze...")
+    inverted = final_binary == 0
+    skeleton = skeletonize(inverted)
+
+    return gray, equalized, denoised, binary, final_binary, skeleton
 
 
 if __name__ == "__main__":
     image_path = "samples/maze1.jpeg"
 
     try:
-        gray, equalized, denoised, binary, final = preprocess_pipeline(image_path)
+        gray, equalized, denoised, binary, final_binary, skeleton = preprocess_pipeline(
+            image_path
+        )
 
         titles = [
             "Grayscale",
@@ -51,9 +64,10 @@ if __name__ == "__main__":
             "Median Filtered",
             "Binary (Otsu)",
             "Final (Erode + Dilate)",
+            "Skeleton",
         ]
 
-        show_images([gray, equalized, denoised, binary, final], titles)
+        show_images([gray, equalized, denoised, binary, final_binary, skeleton], titles)
 
     except Exception as e:
         print("ERROR:", e)
