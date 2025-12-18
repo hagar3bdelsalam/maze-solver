@@ -5,53 +5,18 @@ from skimage.color import rgb2gray
 
 from src.utils.show import show_images
 
-from src.acquisition.validate_image import validate_image
-
-from src.preprocessing.histogram import histogram_equalization
-from src.preprocessing.filters import median_filter
-from src.preprocessing.thresholding import otsu_threshold
-from src.preprocessing.morphology import morphological_erode, morphological_dilate
-from src.preprocessing.localization import localize_maze
-
-from skimage.morphology import skeletonize
+from src.acquisition.acquisition_pipeline import acquisition_pipeline
+from src.preprocessing.preporcess_pipeline import preprocess_pipeline
+from src.structure_extraction.sturcture_extraction_pipeline import (
+    structure_extraction_pipeline,
+)
 
 
-def preprocess_pipeline(path):
-    validate_image(path)
-
-    # ===== Image Acquisition ===== #
-
-    print("Reading image...")
-    img = io.imread(path)
-
-    # ===== Preprocessing ===== #
-
-    print("Converting to grayscale...")
-    gray = rgb2gray(img)
-
-    print("Histogram equalization...")
-    equalized = histogram_equalization(gray)
-
-    print("Median filtering...")
-    denoised = median_filter(equalized, (3, 3))
-
-    print("Localizing maze...")
-    localized = localize_maze(denoised)
-
-    print("Applying Otsu thresholding...")
-    threshold = otsu_threshold(localized)
-    binary = (denoised > threshold).astype(np.uint8)
-
-    print("Applying morphology operations...")
-    dilated = morphological_dilate(binary, 7)
-    final_binary = morphological_erode(dilated, 7)
-
-    # ===== MAZE STRUCTURE EXTRACTION ===== #
-    print("Skeletonizing maze...")
-    inverted = final_binary == 0
-    skeleton = skeletonize(inverted)
-
-    return gray, equalized, denoised, localized, binary, final_binary, skeleton
+def main_pipeline(path):
+    img = acquisition_pipeline(path)
+    preprocessed = preprocess_pipeline(img)
+    structure_extraction_result = structure_extraction_pipeline(preprocessed)
+    return img, preprocessed, structure_extraction_result
 
 
 if __name__ == "__main__":
@@ -59,22 +24,12 @@ if __name__ == "__main__":
     image_path = "./samples/" + image_path
 
     try:
-        gray, equalized, denoised, localized, binary, final_binary, skeleton = (
-            preprocess_pipeline(image_path)
-        )
+        img, preprocessed, structure_extraction_result = main_pipeline(image_path)
 
-        titles = [
-            "Grayscale",
-            "Histogram Equalized",
-            "Median Filtered",
-            "Localized",
-            "Binary (Otsu)",
-            "Final (Erode + Dilate)",
-            "Skeleton",
-        ]
+        titles = ["image", "Preprocessed", "Structure Extraction"]
 
         show_images(
-            [gray, equalized, denoised, localized, binary, final_binary, skeleton],
+            [img, preprocessed, structure_extraction_result],
             titles,
         )
 

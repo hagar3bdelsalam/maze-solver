@@ -33,11 +33,6 @@ def localize_maze(image):
     # Crop ROI
     if best_bbox is not None:
         min_r, max_r, min_c, max_c = best_bbox
-        print(image.shape)
-        print(min_r)
-        print(max_r)
-        print(min_c)
-        print(max_c)
         return image[min_r:max_r, min_c:max_c]
 
     return image
