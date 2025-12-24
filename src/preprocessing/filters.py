@@ -1,16 +1,19 @@
 import numpy as np
 
-def median_filter(image, window):
-    edgex = window[0] // 2  # window width
-    edgey = window[1] // 2  # window height
+# Remove impulse noise (salt-and-pepper noise) and small outliers without blurring edges as much as linear filters (like mean/Gaussian).
+def median_filter(image, window_size=(3, 3)):
     height, width = image.shape
-    output_image = np.zeros((height, width))
-    for x in range(edgex, width - edgex):
-        for y in range(edgey, height - edgey):
-            colorArray = np.zeros((window[1], window[0]))
-            for fx in range(0, window[0]):
-                for fy in range(0, window[1]):
-                    colorArray[fy][fx] = image[y + fy - edgey][x + fx - edgex]
-            sortedArray = np.sort(colorArray, axis=None)
-            output_image[y][x] = sortedArray[(window[0] * window[1]) // 2]
+    win_h, win_w = window_size
+    edge_y, edge_x = win_h // 2, win_w // 2
+   
+    padded_img = np.pad(image, ((edge_y, edge_y), (edge_x, edge_x)), mode='edge')
+    
+    output_image = np.zeros_like(image)
+    
+    for y in range(height):
+        for x in range(width):
+            window = padded_img[y : y + win_h, x : x + win_w]
+            
+            output_image[y, x] = np.median(window)
+            
     return output_image

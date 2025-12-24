@@ -15,12 +15,12 @@ def heuristic(current_node, goal_node):
     x2, y2 = goal_node.position
     return abs(x1 - x2) + abs(y1 - y2)
 
-def find_optimal_path(start_node, end_node):
+def find_optimal_path(start, end):
     # open_list stores: (f_score, tie_breaker, node_object)
-    open_list = [(0, id(start_node), start_node)]
+    open_list = [(0, id(start), start)]
     
     # g_score: Actual distance from start to node
-    g_score = {start_node.name: 0}
+    g_score = {start.name: 0}
     parent = {}
     closed_set = set() 
 
@@ -30,13 +30,17 @@ def find_optimal_path(start_node, end_node):
         if current.name in closed_set:
             continue
         
-        if current == end_node:
-            return reconstruct_path(parent, end_node)
+        if current == end:
+            return reconstruct_path(parent, end)
 
         closed_set.add(current.name)
 
-        for neighbor in current.neighbors:
-            cost_to_neighbor = 1 
+        for neighbor_info in current.neighbors:
+            if isinstance(neighbor_info, tuple):
+                neighbor, cost_to_neighbor = neighbor_info
+            else:
+                neighbor = neighbor_info
+                cost_to_neighbor = 1
             
             tentative_g = g_score[current.name] + cost_to_neighbor
             
@@ -44,8 +48,7 @@ def find_optimal_path(start_node, end_node):
                 parent[neighbor] = current
                 g_score[neighbor.name] = tentative_g
                 
-                # f(n) = g(n) + h(n) -> h(n) is ONLY distance to goal
-                f_score = tentative_g + heuristic(neighbor, end_node) 
+                f_score = tentative_g + heuristic(neighbor, end) 
                 heapq.heappush(open_list, (f_score, id(neighbor), neighbor))
     return None
 

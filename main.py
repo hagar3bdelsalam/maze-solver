@@ -12,9 +12,9 @@ from src.structure_extraction.sturcture_extraction_pipeline import (
 )
 
 
-def main_pipeline(path):
+def main_pipeline(path, is_camera_capture):
     img = acquisition_pipeline(path)
-    preprocessed = preprocess_pipeline(img)
+    preprocessed = preprocess_pipeline(img, is_camera_capture)
     structure_extraction_result = structure_extraction_pipeline(preprocessed)
     return img, preprocessed, structure_extraction_result
 
@@ -23,8 +23,11 @@ if __name__ == "__main__":
     image_path = input("Enter the path to the image file: ").strip()
     image_path = "./samples/" + image_path
 
+    val = input("Is camera capture? (y/n): ").lower()
+    is_camera_capture = val in ("y", "yes", "1", "true")
+
     try:
-        img, preprocessed, structure_extraction_result = main_pipeline(image_path)
+        img, preprocessed, structure_extraction_result = main_pipeline(image_path, is_camera_capture)
 
         titles = ["image", "Preprocessed", "Structure Extraction"]
 
