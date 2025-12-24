@@ -1,18 +1,12 @@
-# Maze Solver - Automated Maze Recognition and Solution
+<h1 align ='center' >Maze Solver</h1> 
 
-A complete end-to-end system for recognizing maze images, extracting maze structure, and finding the optimal path from start to exit using computer vision and pathfinding algorithms.
+<p align="center">
+  <img width="580" height ="640" align="center" src="samples/results/colorful_res.png" alt="demo"/>
+</p>
 
-## Table of Contents
-- [Overview](#overview)
-- [System Architecture](#system-architecture)
-- [Algorithms Used](#algorithms-used)
-- [Libraries & Dependencies](#libraries--dependencies)
-- [Installation & Setup](#installation--setup)
-- [Project Structure](#project-structure)
-- [Results & Performance](#results--performance)
-- [Known Limitations](#known-limitations)
+A complete end-to-end system for recognizing maze images, extracting maze structure, and finding the optimal path from start to exit using computer vision and path-finding algorithms.
 
-## Overview
+## <img src="https://i.postimg.cc/0jLY7ZDn/lightbulb.png" width="24" /> Overview
 
 This project implements a complete maze solver system with the following capabilities:
 
@@ -26,9 +20,7 @@ This project implements a complete maze solver system with the following capabil
 - **Static Images**: PNG, JPG, JPEG, BMP
 - **Camera Capture**: With perspective correction
 
----
-
-## System Architecture
+## <img src="https://i.postimg.cc/90vdy1ZT/coding.png" width="24" /> System Architecture
 
 The system is divided into 4 main pipelines:
 
@@ -72,9 +64,7 @@ Input Image
 - **A* Algorithm**: Finds optimal path using Manhattan distance heuristic
 - Returns ordered list of nodes from start to goal
 
----
-
-## Algorithms Used
+## <img src="https://i.postimg.cc/prgfKkzk/neural.png" width="24" /> Algorithms Used
 
 ### 1. **Otsu's Thresholding**
 - **Purpose**: Convert grayscale image to binary (black/white)
@@ -121,9 +111,7 @@ Input Image
 - **Method**: Scans borders for gaps in skeleton, finds 2 farthest gaps
 - **Implementation**: `src/preprocessing/detect_endpoints.py`
 
----
-
-## Libraries & Dependencies
+## <img src="https://i.postimg.cc/BbdT2NHB/cube.png" width="24" /> Libraries & Dependencies
 
 | Library | Version | Purpose |
 |---------|---------|---------|
@@ -142,9 +130,7 @@ pip install numpy scikit-image matplotlib
 conda install numpy scikit-image matplotlib
 ```
 
----
-
-## Installation & Setup
+##  <img src="https://i.postimg.cc/fy6cY5m7/customer_support.png" width="24" /> Installation & Setup
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -183,8 +169,6 @@ pip install -r requirements.txt
 python -c "import numpy, skimage, matplotlib; print('All libraries installed successfully!')"
 ```
 
----
-
 ### Command Line Parameters
 
 For **camera input**, set the flag to `y`:
@@ -195,9 +179,7 @@ For **static images**, set the flag to `n`:
 - Skips perspective correction
 - Use for scanned or properly aligned images
 
----
-
-## Project Structure
+## <img src="https://i.postimg.cc/BbdT2NHT/folder.png" width="24" /> Project Structure
 
 ```
 maze-solver/
@@ -255,9 +237,7 @@ maze-solver/
 
 ```
 
----
-
-## Test Cases
+## <img src="https://i.postimg.cc/NFW6Rbmd/software_testing.png" width="24" /> Test Cases
 
 ### Test Categories
 
@@ -302,29 +282,25 @@ python solve_maze.py
 # Enter: n
 # Expected: "No path found" message
 ```
----
-
-## Results & Performance
+## <img src="https://i.postimg.cc/WzQG0Sgn/labyrinth.png" width="24" /> Results & Performance
 
 ### Performance Metrics
 
 ### Strength Points
-✅ **Robust preprocessing**: Handles various image qualities
-✅ **Optimal pathfinding**: A* guarantees shortest path
-✅ **Flexible input**: Works with both static images and camera captures
-✅ **Clear visualization**: Easy to interpret results
-✅ **Modular design**: Easy to modify individual components
+- ✅ **Robust preprocessing**: Handles various image qualities
+- ✅ **Optimal path-finding**: A* guarantees shortest path
+- ✅ **Flexible input**: Works with both static images and camera captures
+- ✅ **Clear visualization**: Easy to interpret results
+- ✅ **Modular design**: Easy to modify individual components
 
 ### Weakness & Limitations
-⚠️ **Perspective correction**: Works best with clear paper boundaries
-⚠️ **Mobile images**: Requires `camera=y` flag for best results
-⚠️ **Complex mazes**: Processing time increases with larger images
-⚠️ **Endpoint detection**: May fail with unusual maze configurations
-⚠️ **Fixed cell size**: 9x9 pixel cells work best for 100-200 DPI images
+- ⚠️ **Perspective correction**: Works best with clear paper boundaries
+- ⚠️ **Mobile images**: Requires `camera=y` flag for best results
+- ⚠️ **Complex mazes**: Processing time increases with larger images
+- ⚠️ **Endpoint detection**: May fail with unusual maze configurations
+- ⚠️ **Fixed cell size**: 9x9 pixel cells work best for 100-200 DPI images
 
---
-
-## Known Limitations
+## <img src="https://i.postimg.cc/yxwm0ncF/fence.png" width="24" /> Known Limitations
 
 1. **Image Resolution Dependent**: Cell segmentation uses fixed 9x9 pixel cells
    - *Solution*: Adjust `cell_size` parameter in `sturcture_extraction_pipeline.py`
@@ -340,3 +316,10 @@ python solve_maze.py
 
 5. **No Maze Validation**: Doesn't verify maze structure before solving
    - *Impact*: Invalid mazes may produce unexpected results
+
+## <img src="https://i.imgur.com/SfBB4jV.png" width="24" /> Contributors
+
+| <a href="https://avatars.githubusercontent.com/Alyaa242?v=4"><img src="https://avatars.githubusercontent.com/Alyaa242?v=4" alt="Alyaa Ali" width="150"></a> | <a href="https://avatars.githubusercontent.com/shady-2004?v=4"><img src="https://avatars.githubusercontent.com/shady-2004?v=4" alt="Shady Mohamed" width="150"></a> | <a href="https://avatars.githubusercontent.com/hagar3bdelsalam?v=4"><img src="https://avatars.githubusercontent.com/hagar3bdelsalam?v=4" alt="Hagar Abdelsalam" width="150"></a> | <a href="https://avatars.githubusercontent.com/salehahmed99?v=4"><img src="https://avatars.githubusercontent.com/salehahmed99?v=4" alt="Saleh Ahmed" width="150"></a> |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                                                           [Alyaa Ali](https://github.com/Alyaa242)                                                            |                                                           [Shady Mohamed](https://github.com/shady-2004)                                                            |                                                          [Hagar Abdelsalam](https://github.com/hagar3bdelsalam)                                                           |                                                            [Saleh Ahmed](https://github.com/salehahmed99)                                                            |
+
