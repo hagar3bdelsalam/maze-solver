@@ -1,7 +1,7 @@
 <h1 align ='center' >Maze Solver</h1> 
 
 <p align="center">
-  <img width="580" height ="640" align="center" src="samples/results/colorful_res.png" alt="demo"/>
+  <img width="520" height ="580" align="center" src="samples/results/colorful_res.png" alt="demo"/>
 </p>
 
 A complete end-to-end system for recognizing maze images, extracting maze structure, and finding the optimal path from start to exit using computer vision and path-finding algorithms.
@@ -322,4 +322,5 @@ python solve_maze.py
 | <a href="https://avatars.githubusercontent.com/Alyaa242?v=4"><img src="https://avatars.githubusercontent.com/Alyaa242?v=4" alt="Alyaa Ali" width="150"></a> | <a href="https://avatars.githubusercontent.com/shady-2004?v=4"><img src="https://avatars.githubusercontent.com/shady-2004?v=4" alt="Shady Mohamed" width="150"></a> | <a href="https://avatars.githubusercontent.com/hagar3bdelsalam?v=4"><img src="https://avatars.githubusercontent.com/hagar3bdelsalam?v=4" alt="Hagar Abdelsalam" width="150"></a> | <a href="https://avatars.githubusercontent.com/salehahmed99?v=4"><img src="https://avatars.githubusercontent.com/salehahmed99?v=4" alt="Saleh Ahmed" width="150"></a> |
 | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |                                                           [Alyaa Ali](https://github.com/Alyaa242)                                                            |                                                           [Shady Mohamed](https://github.com/shady-2004)                                                            |                                                          [Hagar Abdelsalam](https://github.com/hagar3bdelsalam)                                                           |                                                            [Saleh Ahmed](https://github.com/salehahmed99)                                                            |
+
 
